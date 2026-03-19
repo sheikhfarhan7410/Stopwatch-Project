@@ -1,0 +1,301 @@
+/* ═══════════════════════════════════════════════
+   STOPWATCH — Stylesheet
+   Author: Stopwatch App
+   ═══════════════════════════════════════════════ */
+
+/* ─── CSS Custom Properties ─── */
+:root {
+  --bg:         #0a0a0a;
+  --surface:    #111111;
+  --border:     #222222;
+  --accent:     #e8ff47;   /* electric lime — primary action */
+  --accent2:    #ff4757;   /* red  — worst lap highlight    */
+  --accent3:    #2ed573;   /* green — best lap highlight    */
+  --text:       #f0f0f0;
+  --muted:      #555;
+  --btn-h:      56px;
+  --radius:     6px;
+  --transition: 0.18s ease;
+}
+
+/* ─── Reset ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Body ─── */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 48px 16px 80px;
+
+  /* Subtle grid texture */
+  background-image:
+    linear-gradient(rgba(255,255,255,.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ─── Header ─── */
+header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+header h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  letter-spacing: 0.35em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+header p {
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+  margin-top: 4px;
+}
+
+/* ─── Card ─── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 40px 32px 32px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 0 60px rgba(232, 255, 71, 0.04);
+}
+
+/* ─── Time Display ─── */
+.display {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+/* HH:MM:SS — large display font */
+.time-main {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.8rem, 14vw, 6.5rem);
+  letter-spacing: 0.04em;
+  color: var(--text);
+  line-height: 1;
+  transition: text-shadow 0.4s ease, color 0.4s ease;
+}
+
+/* Glow effect while the timer is running */
+.time-main.running {
+  color: var(--accent);
+  text-shadow: 0 0 40px rgba(232, 255, 71, 0.25);
+}
+
+/* Centiseconds — shown smaller below */
+.time-ms {
+  font-family: 'DM Mono', monospace;
+  font-size: clamp(1.2rem, 4vw, 1.8rem);
+  font-weight: 300;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  margin-top: -4px;
+  transition: color 0.4s ease;
+}
+
+/* Centiseconds glow when running */
+.time-main.running + .time-ms {
+  color: rgba(232, 255, 71, 0.5);
+}
+
+/* Lap count badge beneath the clock */
+.lap-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-top: 10px;
+  background: var(--border);
+  padding: 3px 10px;
+  border-radius: 20px;
+  min-height: 22px;
+}
+
+/* ─── Controls Grid ─── */
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ─── Base Button ─── */
+.btn {
+  height: var(--btn-h);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background  var(--transition),
+    border-color var(--transition),
+    color        var(--transition),
+    transform    0.1s ease,
+    box-shadow   var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:active { transform: scale(0.97); }
+
+/* Disabled state */
+.btn:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ─── Primary Button (Start / Pause / Resume) ─── */
+.btn-primary {
+  grid-column: span 2;           /* full width */
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0a0a0a;
+  font-weight: 500;
+  font-size: 0.8rem;
+  box-shadow: 0 4px 20px rgba(232, 255, 71, 0.2);
+}
+
+.btn-primary:hover {
+  background: #d4eb2e;
+  border-color: #d4eb2e;
+  box-shadow: 0 4px 28px rgba(232, 255, 71, 0.38);
+}
+
+/* Paused / Resume state: outlined instead of filled */
+.btn-primary.paused {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-primary.paused:hover {
+  background: rgba(232, 255, 71, 0.08);
+}
+
+/* ─── Secondary Buttons (Lap, Reset) ─── */
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: #444;
+}
+
+/* Lap button — accent on hover */
+.btn-lap:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ─── Divider (hidden until first lap recorded) ─── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 28px 0;
+  display: none;
+}
+
+/* ─── Lap Section ─── */
+.lap-section { display: none; }
+.lap-section.visible { display: block; }
+
+.lap-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.lap-header span {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* Scrollable lap list */
+.lap-list {
+  list-style: none;
+  max-height: 280px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Individual lap row */
+.lap-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  background: var(--bg);
+  transition: border-color 0.3s, background 0.3s;
+
+  /* Slide-in animation when a lap is added */
+  animation: slideIn 0.22s ease both;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.lap-item .lap-num   { color: var(--muted); font-size: 0.65rem; }
+.lap-item .lap-time  { color: var(--text); }
+.lap-item .lap-delta { font-size: 0.65rem; color: var(--muted); }
+
+/* Best lap — green highlight */
+.lap-item.best { border-color: var(--accent3); background: rgba(46, 213, 115, 0.05); }
+.lap-item.best .lap-time { color: var(--accent3); }
+
+/* Worst lap — red highlight */
+.lap-item.worst { border-color: var(--accent2); background: rgba(255, 71, 87, 0.05); }
+.lap-item.worst .lap-time { color: var(--accent2); }
+
+/* ─── Keyboard Hint ─── */
+.hint {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+
+.hint kbd {
+  display: inline-block;
+  border: 1px solid #333;
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-family: inherit;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 360px) {
+  .card    { padding: 28px 18px 24px; }
+  .controls { gap: 8px; }
+}

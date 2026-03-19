@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stopwatch</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ─── Header ─── -->
+  <header>
+    <h1>Stopwatch</h1>
+    <p>precision timer</p>
+  </header>
+
+  <!-- ─── Main Card ─── -->
+  <main class="card" role="main">
+
+    <!-- Time Display -->
+    <section class="display" aria-label="Elapsed time">
+      <div class="time-main" id="timeMain">00:00:00</div>
+      <div class="time-ms"   id="timeMs">.00</div>
+      <div class="lap-badge" id="lapBadge">&nbsp;</div>
+    </section>
+
+    <!-- Controls -->
+    <div class="controls" role="group" aria-label="Stopwatch controls">
+      <button class="btn btn-primary"             id="btnStartPause" aria-label="Start">START</button>
+      <button class="btn btn-secondary btn-lap"   id="btnLap"        disabled aria-label="Record lap">LAP</button>
+      <button class="btn btn-secondary btn-reset" id="btnReset"      disabled aria-label="Reset timer">RESET</button>
+    </div>
+
+    <!-- Divider (hidden until first lap) -->
+    <div class="divider" id="divider"></div>
+
+    <!-- Lap Section (hidden until first lap) -->
+    <section class="lap-section" id="lapSection" aria-label="Lap times">
+      <div class="lap-header">
+        <span>Lap Times</span>
+        <span id="lapCount">0 laps</span>
+      </div>
+      <ol class="lap-list" id="lapList" aria-live="polite"></ol>
+    </section>
+
+  </main>
+
+  <!-- Keyboard shortcut hint -->
+  <p class="hint">
+    <kbd>Space</kbd> start / pause &nbsp;&middot;&nbsp;
+    <kbd>L</kbd> lap &nbsp;&middot;&nbsp;
+    <kbd>R</kbd> reset
+  </p>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
